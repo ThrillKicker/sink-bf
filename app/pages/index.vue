@@ -4,7 +4,7 @@ import { ArrowUpRight } from '@lucide/vue'
 definePageMeta({ layout: false })
 
 const title = 'Brand Forge Links'
-const description = 'Short links from Brand Forge.'
+const description = 'Clean, shareable links from Brand Forge.'
 const origin = useRequestURL().origin
 const logo = '/brand-forge-logo.png'
 
