@@ -3,21 +3,22 @@ import 'vue-sonner/style.css'
 
 const { title, description, image } = useAppConfig()
 const route = useRoute()
+const origin = useRequestURL().origin
 const localeHead = useLocaleHead()
 const colorMode = useColorMode()
 
 useSeoMeta({
-  title: `${title} - Link Shortener with Analytics`,
+  title,
   description,
   ogType: 'website',
   ogTitle: title,
   ogSiteName: title,
   ogDescription: description,
-  ogImage: image,
+  ogImage: `${origin}${image}`,
   twitterTitle: title,
   twitterDescription: description,
-  twitterImage: image,
-  twitterCard: 'summary_large_image',
+  twitterImage: `${origin}${image}`,
+  twitterCard: 'summary',
 })
 
 useHead(() => ({
@@ -35,16 +36,16 @@ useHead(() => ({
   link: [
     {
       rel: 'canonical',
-      href: computed(() => `https://sink.cool${route.path}`),
+      href: `${origin}${route.path}`,
     },
     {
       rel: 'icon',
       type: 'image/png',
-      href: '/icon-192.png',
+      href: image,
     },
     {
       rel: 'apple-touch-icon',
-      href: '/apple-touch-icon.png',
+      href: image,
     },
   ],
 }))

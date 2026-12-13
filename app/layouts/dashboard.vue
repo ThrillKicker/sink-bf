@@ -2,6 +2,8 @@
 import { useScroll } from '@vueuse/core'
 
 const { pageTitle } = useDashboardRoute()
+const { title } = useAppConfig()
+const { t } = useI18n()
 const route = useRoute()
 
 const scrollContainer = ref<HTMLElement | null>(null)
@@ -12,12 +14,13 @@ watch(() => route.fullPath, () => {
 })
 
 useSeoMeta({
+  title: () => `${title} · ${t(pageTitle.value)}`,
   robots: 'noindex, nofollow',
 })
 </script>
 
 <template>
-  <SidebarProvider>
+  <SidebarProvider data-brand-dashboard>
     <a
       href="#dashboard-main"
       class="

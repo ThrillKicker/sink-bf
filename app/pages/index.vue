@@ -3,26 +3,9 @@ import { ArrowUpRight } from '@lucide/vue'
 
 definePageMeta({ layout: false })
 
-const title = 'Brand Forge Links'
-const description = 'Clean, shareable links from Brand Forge.'
-const origin = useRequestURL().origin
-const logo = '/brand-forge-logo.png'
-
-useSeoMeta({
-  title,
-  description,
-  ogTitle: title,
-  ogSiteName: title,
-  ogDescription: description,
-  ogImage: `${origin}${logo}`,
-  twitterTitle: title,
-  twitterDescription: description,
-  twitterImage: `${origin}${logo}`,
-  twitterCard: 'summary',
-})
+const { title, description, image: logo } = useAppConfig()
 
 useHead({
-  link: [{ rel: 'canonical', href: `${origin}/` }],
   meta: [{ name: 'theme-color', content: '#0a0a0a' }],
 })
 </script>

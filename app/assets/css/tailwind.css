@@ -121,6 +121,45 @@
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+:where([data-brand-dashboard], [data-brand-login]) {
+  --primary: hsl(8 66% 42%);
+  --primary-foreground: #fff;
+  --ring: #d34b35;
+}
+
+:where([data-brand-dashboard], body:has([data-brand-dashboard]) [data-slot='sidebar'][data-mobile='true']) {
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #e7e3df;
+  --sidebar-accent: #242120;
+  --sidebar-accent-foreground: #fff;
+  --sidebar-border: #33302e;
+  --sidebar-ring: #ed7864;
+}
+
+:where([data-brand-dashboard], body:has([data-brand-dashboard]) [data-slot='sidebar'][data-mobile='true'])
+  [data-slot='sidebar-menu-button'][data-active] {
+  background-color: #2d1a17;
+  color: #ffc0b3;
+}
+
+.dark [data-brand-dashboard],
+[data-brand-login] {
+  --background: #141414;
+  --foreground: #e7e3df;
+  --card: #1b1b1b;
+  --card-foreground: #e7e3df;
+  --border: #343434;
+}
+
+[data-brand-login] {
+  --background: #0a0a0a;
+  --muted: #262626;
+  --muted-foreground: #b9b3ac;
+  --input: #545454;
+  --destructive: #ff9d8e;
+  color-scheme: dark;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

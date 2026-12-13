@@ -6,7 +6,7 @@ interface NavItem {
   isActive: boolean
 }
 
-const { title } = useAppConfig()
+const { title, image } = useAppConfig()
 const { isActive } = useDashboardRoute()
 
 const platformItems = computed<NavItem[]>(() => [
@@ -52,26 +52,22 @@ const settingsItems = computed<NavItem[]>(() => [
       <SidebarMenu>
         <SidebarMenuItem>
           <SidebarMenuButton size="lg" as-child>
-            <NuxtLink
-              to="/" :title="title"
-            >
+            <NuxtLink to="/" :title="title" :aria-label="title">
+              <img
+                :src="image"
+                alt=""
+                width="32"
+                height="32"
+                class="size-8 shrink-0"
+              >
               <div
                 class="
-                  flex aspect-square size-8 items-center justify-center
-                  rounded-full
+                  grid min-w-0 flex-1 text-left text-sm/tight
+                  group-data-[collapsible=icon]:hidden
                 "
               >
-                <img
-                  src="/sink.png"
-                  alt=""
-                  width="32"
-                  height="32"
-                  class="size-8 rounded-full"
-                >
-              </div>
-              <div class="grid flex-1 text-left text-sm/tight">
-                <span class="truncate font-medium">{{ title }}</span>
-                <span class="truncate text-xs">{{ $t('sidebar.subtitle') }}</span>
+                <span class="truncate font-semibold">{{ title }}</span>
+                <span class="truncate text-xs text-sidebar-foreground/70">{{ $t('dashboard.title') }}</span>
               </div>
             </NuxtLink>
           </SidebarMenuButton>
