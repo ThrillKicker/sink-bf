@@ -1,0 +1,110 @@
+name: Check for update
+
+# Every Monday morning, looks for a newer version of the app from its author.
+# If there is one, it test-builds it and opens a pull request, which GitHub emails to ThrillKickerMatt.
+# Merging that pull request updates the live app. Closing it skips that version.
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: check-for-update
+  cancel-in-progress: false
+
+jobs:
+  find:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: read
+    outputs:
+      found: ${{ steps.find.outputs.found }}
+      version: ${{ steps.find.outputs.version }}
+      branch: ${{ steps.find.outputs.branch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - id: find
+        run: bash .github/scripts/find-update.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: miantiao-me/Sink
+          FOLLOW: releases
+          MIGRATIONS: drizzle
+          NOTES: ${{ runner.temp }}/notes.md
+      - if: steps.find.outputs.found == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: notes
+          path: ${{ runner.temp }}/notes.md
+
+  # Runs the author's new code, so it gets no keys and can't change this repo.
+  build:
+    needs: find
+    if: needs.find.outputs.found == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.find.outputs.branch }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      # The same build as a deploy, with the author's checks that cover the branding and settings.
+      - run: |
+          pnpm build
+          pnpm exec vp test --run tests/unit
+          pnpm types:check
+
+  request:
+    needs: [find, build]
+    if: always() && needs.find.outputs.found == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: notes
+      - name: Open the pull request
+        run: |
+          if [ "$BUILD" = success ]; then
+            title="Update the URL shortener to $VERSION"
+            result="**The test build passed.** Click **Merge pull request** to update the live app, or **Close pull request** to skip this version."
+          else
+            title="Don't merge: the URL shortener $VERSION failed its test build"
+            result="**The test build failed, so don't merge this.** The live app hasn't changed. [See what went wrong]($RUN_URL)"
+          fi
+          { printf '@ThrillKickerMatt %s\n\n' "$result"; cat notes.md; } > body.md
+          new=$(gh pr create --base master --head "$BRANCH" --title "$title" --body-file body.md --assignee ThrillKickerMatt)
+          echo "$new"
+          # An older update that's still open is part of this one.
+          gh pr list --base master --state open --json number,headRefName \
+            --jq '.[] | select((.headRefName | startswith("update/")) and .headRefName != env.BRANCH) | .number' |
+            while read -r number; do
+              gh pr close "$number" --delete-branch --comment "Replaced by $new, which includes this update."
+            done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILD: ${{ needs.build.result }}
+          VERSION: ${{ needs.find.outputs.version }}
+          BRANCH: ${{ needs.find.outputs.branch }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
