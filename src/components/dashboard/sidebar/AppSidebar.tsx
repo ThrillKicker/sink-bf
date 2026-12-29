@@ -1,5 +1,5 @@
-import { Link } from '@tanstack/react-router'
-import type { LucideIcon } from 'lucide-react'
+import { Link, useLocation } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { APP_CONFIG } from '#shared/config/app'
@@ -12,59 +12,21 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from '@/components/ui/sidebar'
-import { DASHBOARD_ROUTES, useDashboardRoute } from '@/hooks/use-dashboard-route'
 
 import { NavMain } from './NavMain'
 import { NavSecondary } from './NavSecondary'
 import { NavUser } from './NavUser'
 
-export interface SidebarNavItem {
-  title: string
-  url: string
-  icon: LucideIcon
-  isActive: boolean
-}
-
 export function AppSidebar() {
   const { t } = useTranslation()
-  const { isActive } = useDashboardRoute()
+  const { setOpenMobile, isMobile } = useSidebar()
+  const { pathname } = useLocation()
 
-  const platformItems: SidebarNavItem[] = [
-    {
-      title: 'nav.links',
-      url: '/dashboard/links',
-      icon: DASHBOARD_ROUTES.links.icon,
-      isActive: isActive('links'),
-    },
-    {
-      title: 'nav.analysis',
-      url: '/dashboard/analysis',
-      icon: DASHBOARD_ROUTES.analysis.icon,
-      isActive: isActive('analysis'),
-    },
-    {
-      title: 'nav.realtime',
-      url: '/dashboard/realtime',
-      icon: DASHBOARD_ROUTES.realtime.icon,
-      isActive: isActive('realtime'),
-    },
-    {
-      title: 'nav.check',
-      url: '/dashboard/check',
-      icon: DASHBOARD_ROUTES.check.icon,
-      isActive: isActive('check'),
-    },
-  ]
-
-  const settingsItems: SidebarNavItem[] = [
-    {
-      title: 'nav.migrate',
-      url: '/dashboard/migrate',
-      icon: DASHBOARD_ROUTES.migrate.icon,
-      isActive: isActive('migrate'),
-    },
-  ]
+  useEffect(() => {
+    setOpenMobile(false)
+  }, [pathname, isMobile, setOpenMobile])
 
   return (
     <Sidebar collapsible="icon" variant="inset">
@@ -75,8 +37,8 @@ export function AppSidebar() {
               <div className="flex aspect-square size-8 items-center justify-center">
                 <img src={BRAND_LOGO} alt="" width={32} height={32} className="size-8" />
               </div>
-              <div className="grid flex-1 text-left text-sm/tight">
-                <span className="truncate font-medium">{APP_CONFIG.title}</span>
+              <div className="grid flex-1 text-left text-base/tight">
+                <span className="truncate font-bold">{APP_CONFIG.title}</span>
                 <span className="truncate text-xs text-muted-foreground">
                   {t('dashboard.title')}
                 </span>
@@ -86,7 +48,7 @@ export function AppSidebar() {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain platformItems={platformItems} settingsItems={settingsItems} />
+        <NavMain />
         <NavSecondary className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
