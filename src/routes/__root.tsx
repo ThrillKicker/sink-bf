@@ -5,11 +5,10 @@ import { useEffect } from 'react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
 
 import { APP_CONFIG } from '#shared/config/app'
-import { BrandShell } from '@/brand/BrandShell'
-import { BRAND_LOGO } from '@/brand/config'
+import robotUrl from '@/assets/images/404.svg?url'
 import { AppToaster } from '@/components/AppToaster'
+import { HomeLayout } from '@/components/HomeLayout'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import {
   DEFAULT_LOCALE,
@@ -23,7 +22,6 @@ import { getQueryClient } from '@/lib/query-client'
 import { useRuntimeConfigStore } from '@/stores/useRuntimeConfigStore'
 import { useThemeStore } from '@/stores/useThemeStore'
 
-import brandCss from '@/brand/brand.css?url'
 import appCss from '@/styles/globals.css?url'
 
 const SUPPORTED_LOCALE_CODES_JSON = JSON.stringify(SUPPORTED_LOCALES.map((item) => item.code))
@@ -37,7 +35,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-      { title: APP_CONFIG.title },
+      { title: `${APP_CONFIG.title} - Link Shortener with Analytics` },
       { name: 'description', content: APP_CONFIG.description },
       { name: 'theme-color', content: '#ffffff' },
       { property: 'og:type', content: 'website' },
@@ -45,16 +43,16 @@ export const Route = createRootRoute({
       { property: 'og:site_name', content: APP_CONFIG.title },
       { property: 'og:description', content: APP_CONFIG.description },
       { property: 'og:image', content: APP_CONFIG.image },
-      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: APP_CONFIG.title },
       { name: 'twitter:description', content: APP_CONFIG.description },
       { name: 'twitter:image', content: APP_CONFIG.image },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
-      { rel: 'stylesheet', href: brandCss },
-      { rel: 'icon', type: 'image/png', href: BRAND_LOGO },
-      { rel: 'apple-touch-icon', href: BRAND_LOGO },
+      { rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon.svg' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     ],
   }),
   shellComponent: RootDocument,
@@ -66,25 +64,28 @@ function RootNotFound() {
   const { t } = useTranslation()
 
   return (
-    <BrandShell>
-      <Card className="w-full max-w-sm">
-        <CardHeader className="space-y-1">
-          <span className="font-mono text-xs text-muted-foreground">404</span>
-          <CardTitle>
-            <h1 className="text-lg font-semibold tracking-tight">{APP_CONFIG.title}</h1>
-          </CardTitle>
-          <CardDescription>{APP_CONFIG.description}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
+    <HomeLayout>
+      <section className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-12">
+        <h1 className="sr-only">404</h1>
+        <Link to="/" aria-label={t('layouts.links.home_aria_label')}>
+          <img
+            src={robotUrl}
+            alt="404"
+            width={500}
+            height={500}
+            className="h-auto max-w-full dark:invert"
+          />
+        </Link>
+        <div className="flex flex-wrap justify-center gap-2 *:min-w-24">
           <Button nativeButton={false} render={<Link to="/" />}>
             {t('layouts.links.home_aria_label')}
           </Button>
           <Button variant="outline" nativeButton={false} render={<Link to="/dashboard/links" />}>
             {t('dashboard.title')}
           </Button>
-        </CardContent>
-      </Card>
-    </BrandShell>
+        </div>
+      </section>
+    </HomeLayout>
   )
 }
 

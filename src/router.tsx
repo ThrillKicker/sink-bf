@@ -1,7 +1,10 @@
 import { createRouter } from '@tanstack/react-router'
 import { parseQuery, stringifyQuery } from 'ufo'
 
+import { applyBrand } from './brand/apply'
 import { routeTree } from './routeTree.gen'
+
+applyBrand()
 
 export function getRouter() {
   return createRouter({

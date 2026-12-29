@@ -1,16 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect } from 'react'
 
-import { BrandHome } from '@/brand/BrandHome'
-import { BRAND_ORIGIN } from '@/brand/config'
+import { HomeCta } from '@/components/home/Cta'
+import { HomeFeatures } from '@/components/home/Features'
+import { HomeHero } from '@/components/home/Hero'
+import { SiteDivider } from '@/components/home/SiteChrome'
+import { HomeStats } from '@/components/home/Stats'
+import { HomeTestimonials } from '@/components/home/Testimonials'
+import { HomeLayout } from '@/components/HomeLayout'
 import { useRuntimeConfigStore } from '@/stores/useRuntimeConfigStore'
 
 export const Route = createFileRoute('/')({
   ssr: true,
-  head: () => ({
-    meta: [{ name: 'theme-color', content: '#0a0a0a' }],
-    links: [{ rel: 'canonical', href: `${BRAND_ORIGIN}/` }],
-  }),
   component: HomePage,
 })
 
@@ -23,5 +24,17 @@ function HomePage() {
     if (homeURL && typeof window !== 'undefined') window.location.assign(homeURL)
   }, [homeURL])
 
-  return <BrandHome />
+  return (
+    <HomeLayout>
+      <HomeHero />
+      <SiteDivider />
+      <HomeStats />
+      <SiteDivider />
+      <HomeFeatures />
+      <SiteDivider />
+      <HomeTestimonials />
+      <SiteDivider />
+      <HomeCta />
+    </HomeLayout>
+  )
 }

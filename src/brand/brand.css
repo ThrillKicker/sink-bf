@@ -1,12 +1,12 @@
-:where([data-brand-dashboard], [data-brand-login]) {
+:where([data-slot='sidebar-wrapper'], [data-brand-login]) {
   --primary: hsl(8 66% 42%);
   --primary-foreground: #fff;
   --ring: #d34b35;
 }
 
 :where(
-  [data-brand-dashboard],
-  body:has([data-brand-dashboard]) [data-slot='sidebar'][data-mobile='true']
+  [data-slot='sidebar-wrapper'],
+  body:has([data-slot='sidebar-wrapper']) [data-slot='sidebar'][data-mobile='true']
 ) {
   --sidebar: #0a0a0a;
   --sidebar-foreground: #e7e3df;
@@ -17,22 +17,23 @@
 }
 
 /* The sidebar stays dark in light mode, so its quiet text needs light colors. */
-[data-brand-dashboard] [data-slot='sidebar'],
-body:has([data-brand-dashboard]) [data-slot='sidebar'][data-mobile='true'] {
+[data-slot='sidebar-wrapper'] [data-slot='sidebar'],
+body:has([data-slot='sidebar-wrapper']) [data-slot='sidebar'][data-mobile='true'] {
+  --foreground: var(--sidebar-foreground);
   --muted: #262626;
   --muted-foreground: #b9b3ac;
 }
 
 :where(
-    [data-brand-dashboard],
-    body:has([data-brand-dashboard]) [data-slot='sidebar'][data-mobile='true']
+    [data-slot='sidebar-wrapper'],
+    body:has([data-slot='sidebar-wrapper']) [data-slot='sidebar'][data-mobile='true']
   )
   [data-slot='sidebar-menu-button'][data-active] {
   background-color: #2d1a17;
   color: #ffc0b3;
 }
 
-.dark [data-brand-dashboard],
+.dark [data-slot='sidebar-wrapper'],
 [data-brand-login] {
   --background: #141414;
   --foreground: #e7e3df;
