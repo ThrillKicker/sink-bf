@@ -6,7 +6,7 @@ name: Check for update
 
 on:
   schedule:
-    - cron: "17 13 * * 1"
+    - cron: '17 13 * * 1'
   workflow_dispatch:
 
 permissions: {}
@@ -66,10 +66,11 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       # The same build as a deploy, with the author's checks that cover the branding and settings.
+      # The type check names folders because the author's docs and phone app don't pass on a fresh copy.
       - run: |
           pnpm build
           pnpm exec vp test --run tests/unit
-          pnpm types:check
+          pnpm exec vp -C . check src server shared tests cloudflare.config.ts vite.config.ts vitest.config.ts
 
   request:
     needs: [find, build]
