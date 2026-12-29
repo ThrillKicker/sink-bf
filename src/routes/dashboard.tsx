@@ -2,7 +2,6 @@ import { createFileRoute, Outlet, redirect, useLocation } from '@tanstack/react-
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { useBrandTitle } from '@/brand/use-brand-title'
 import { DashboardHeaderActionsProvider } from '@/components/dashboard/DashboardHeaderActions'
 import { LinksSearchDialog } from '@/components/dashboard/links/SearchDialog'
 import { PageBreadcrumb } from '@/components/dashboard/PageBreadcrumb'
@@ -56,15 +55,10 @@ function DashboardLayout() {
   const detailSlug =
     currentPage === 'link' ? parseDashboardSlug(parseSearchStringToQuery(searchStr).slug) : ''
 
-  useBrandTitle(
-    t(pathname === '/dashboard/login' ? 'login.title' : (pageTitle ?? 'dashboard.title')),
-  )
-
   if (pathname === '/dashboard/login') return <Outlet />
 
   return (
     <SidebarProvider
-      data-brand-dashboard
       open={sidebarPreference[layout] ?? wide}
       onOpenChange={(open) => setSidebarPreference((prev) => ({ ...prev, [layout]: open }))}
     >

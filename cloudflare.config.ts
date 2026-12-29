@@ -146,8 +146,6 @@ export default defineConfig(({ isPreview, mode }) => {
       entrypoint: '.output/server/worker.mjs',
       compatibilityDate: '2026-07-13',
       compatibilityFlags: ['nodejs_compat', 'global_fetch_strictly_public'],
-      workersDev: false,
-      previewUrls: false,
       observability: {
         logs: {
           enabled: true,
@@ -159,6 +157,8 @@ export default defineConfig(({ isPreview, mode }) => {
           headSamplingRate: 1,
         },
       },
+      workersDev: false,
+      previewUrls: false,
       assets: {
         htmlHandling: 'drop-trailing-slash',
         runWorkerFirst: ['/', '/api/*', '/_docs/*', '/_assets/*'],

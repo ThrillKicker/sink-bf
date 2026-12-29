@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { APP_CONFIG } from '#shared/config/app'
-import { BRAND_LOGO } from '@/brand/config'
+import { BrandMark as SinkLogo } from '@/brand/BrandMark'
 import {
   Sidebar,
   SidebarContent,
@@ -34,11 +34,9 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<Link to="/" title={APP_CONFIG.title} />}>
-              <div className="flex aspect-square size-8 items-center justify-center">
-                <img src={BRAND_LOGO} alt="" width={32} height={32} className="size-8" />
-              </div>
+              <SinkLogo size={32} className="size-8!" />
               <div className="grid flex-1 text-left text-base/tight">
-                <span className="truncate font-bold">{APP_CONFIG.title}</span>
+                <span className="truncate font-bold text-foreground">{APP_CONFIG.title}</span>
                 <span className="truncate text-xs text-muted-foreground">
                   {t('dashboard.title')}
                 </span>
